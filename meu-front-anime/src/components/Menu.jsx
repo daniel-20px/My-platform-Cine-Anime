@@ -1,25 +1,18 @@
 import React from "react";
+import '../App'
 
-function Menu({ fecharMenu }) {
+function Menu() {
+  
+
   return (
-    <div className="Menu_pai">
-      <div className="Menu_secury">
-        <ul className="Menu_ul">
-          <li className="li-menu">
-            <a className="amenu" href="#home" onClick={fecharMenu}>Home</a>
-          </li>
-          <li className="li-menu">
-            <a className="amenu" href="#contact" onClick={fecharMenu}>Contact</a>
-          </li>
-          <li className="li-menu">
-            <a className="amenu" href="#services" onClick={fecharMenu}>Services</a>
-          </li>
-          <li className="li-menu">
-            <a className="amenu" href="#link4" onClick={fecharMenu}>------</a>
-          </li>
-          <li className="li-menu">
-            <a className="amenu" href="#link5" onClick={fecharMenu}>------</a>
-          </li>
+    <div className="Menu-pai">
+      <div className="Menu-secury">
+        <ul className="Menu-ul">
+          <li className="li-menu"><a className="amenu" href="#home">Home</a></li>
+          <li className="li-menu"><a className="amenu" href="#contact">Contact</a></li>
+          <li className="li-menu"><a className="amenu" href="#services">Services</a></li>
+          <li className="li-menu"><a className="amenu" href="#link4">-----</a></li>
+          <li className="li-menu"><a className="amenu" href="#link5">------</a></li>
         </ul>
       </div>
     </div>

@@ -33,6 +33,11 @@ body {
   min-height: 100vh;
   padding: 20px 40px;
   box-sizing: border-box;
+
+}
+.opacity_menu.open {
+   opacity: 0.3;
+   transition: ease-in 0.4s;
 }
 
 .conteudo-site {
@@ -46,6 +51,7 @@ body {
 h1 {
   font-size: 2.5rem;
   font-weight: 800;
+  text-align: center;
   letter-spacing: -1px;
   text-transform: uppercase;
   background: linear-gradient(135deg, #fff 0%, var(--neon-azul) 100%);
@@ -175,11 +181,12 @@ h1 {
 /* #region Telas Medianas (max-width: 720px) */
 @media (max-width: 720px) {
   .site-container {
-    padding: 10px 8px;
+    padding: 3px 5px;
+    overflow-x: hidden;
   }
 
   h1 {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     font-weight: 700;
     letter-spacing: -0.5px;
     margin-bottom: 5px;
@@ -195,10 +202,14 @@ h1 {
   }
 
   .titulo-secao {
-    font-size: 1rem;
+    font-size: 0.97rem;
     letter-spacing: 1px;
     margin-bottom: 15px;
     padding-left: 10px;
+  }
+
+  .btn_Search {
+    margin-right: 20px;
   }
 
   .perfil-info {
@@ -542,7 +553,7 @@ h1 {
 
 .form-busca-ia input {
   flex: 1;
-  background: rgba(0 , 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(0, 242, 254, 0.3);
   border-radius: 8px;
   padding: 10px;
@@ -782,144 +793,129 @@ h1 {
 
 
 /* #region == 6. MENU E NAVEGAÇÃO ==================== */
-
+/* =========================================
+   1. BOTÃO HAMBÚRGUER (FIXO)
+   ========================================= */
 .btn-Menu {
   position: fixed;
-  bottom: 85vh;
-  right: 3vh;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  z-index: 900;
-  cursor: pointer;
-
-  background-color: rgba(11, 19, 24, 0.6);
+  top: 15px;
+  right: 10px;
+  z-index: 1001;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0);
+  background: rgba(255, 255, 255, 0);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 2px solid rgb(2, 208, 245);
-  color: #09ccfd;
-  box-shadow: 0 8px 25px rgb(24, 42, 49);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn-Menu:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Barrinhas do botão */
+.menusp {
+  display: block;
+  width: 30px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+/* Animação para "X" quando .btn-Menu ganha a classe .open */
+.btn-Menu.open .menusp:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.btn-Menu.open .menusp:nth-child(2) {
+  opacity: 0;
+}
+
+.btn-Menu.open .menusp:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* =========================================
+   2. MENU DE VIDRO (.Menu-pai e .Menu-secury)
+   ========================================= */
+.Menu-pai {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 37vh;
+  height: 100vh;
+  z-index: 1000;
+
+  /* Efeito Glassmorphism */
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-left: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.95);
 
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.btn-Menu:hover,
-.btn-Menu:active {
-  transform: scale(1.08);
-  background-color: #12f7ff;
-  color: #0f172a;
-  box-shadow: 0 0 20px rgba(136, 195, 223, 0.6);
+/* Abre se .Menu-pai tiver .open OU se estiver logo após .btn-Menu.open */
+.Menu-pai.open,
+.btn-Menu.open+.Menu-pai {
+  right: 0;
 }
 
-.icone-engrenagem {
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+.Menu-secury {
+  width: 100%;
 }
 
-.btn-Menu.open .icone-engrenagem {
-  transform: rotate(90deg);
-}
-/*MENU GAVETA INFERIOR (.Menu_pai)*/
-.Menu_pai {
-  position: fixed;
-  bottom: 145px;
-  left: 16px;
-  right: 16px;
-  width: calc(100% - 32px);
-  max-width: 420px;
-  margin-left: auto;
-  padding: 24px 16px 20px 16px;
-  z-index: 1000;
-
-  background-color: rgba(29, 49, 95, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
-  animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.Menu_pai::before {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 4px;
-  background-color: rgba(255, 255, 255, 0.35);
-  border-radius: 10px;
-  margin: -10px auto 16px auto;
-}
-
-.Menu_ul {
+/* =========================================
+   3. LISTA E LINKS (.Menu-ul, .li-menu, .amenu)
+   ========================================= */
+.Menu-ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2rem;
 }
 
 .li-menu {
   width: 100%;
-  opacity: 0;
-  animation: fadeInItem 0.35s ease forwards;
 }
-
-.li-menu:nth-child(1) { animation-delay: 0.08s; }
-.li-menu:nth-child(2) { animation-delay: 0.14s; }
-.li-menu:nth-child(3) { animation-delay: 0.20s; }
-.li-menu:nth-child(4) { animation-delay: 0.26s; }
-.li-menu:nth-child(5) { animation-delay: 0.32s; }
 
 .amenu {
-  background-color: rgba(255, 255, 255, 0.08);
-  width: 100%;
-  height: 52px;
-  border-radius: 16px;
+  display: block;
   text-decoration: none;
-  color: #fff;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: all 0.2s ease;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 17px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  margin-left: 20px;
 }
 
-.amenu:hover,
-.amenu:active {
-  color: #00f2fe;
-  background-color: rgba(0, 242, 254, 0.15);
-  border-color: #00f2fe;
-  transform: scale(0.98);
+.amenu:hover {
+  color: #0072ff;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(5, 90, 247, 0.945);
+  transform: translateX(6px);
+  width: 100%;
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes fadeInItem {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 /* #endregion */
 
-/* #endregion */
+
