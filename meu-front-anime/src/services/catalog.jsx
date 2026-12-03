@@ -174,5 +174,211 @@
     capa: "https://cdn.myanimelist.net/images/anime/11/79410.jpg",
     embed_url: "https://www.youtube-nocookie.com/embed/Slz_rahWp6Y",
   },
+    {
+    mal_id: 52991,
+    nome_do_titulo: "Sousou no Frieren",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
 
+  {
+    mal_id: 38000,
+    nome_do_titulo: "Kimetsu no Yaiba (Demon Slayer)",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 44511,
+    nome_do_titulo: "Chainsaw Man",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 52299,
+    nome_do_titulo: "Ore dake Level Up na Ken (Solo Leveling)",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 37521,
+    nome_do_titulo: "Vinland Saga",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 32182,
+    nome_do_titulo: "Mob Psycho 100",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 1,
+    nome_do_titulo: "Cowboy Bebop",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 47917,
+    nome_do_titulo: "Bocchi the Rock!",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 37999,
+    nome_do_titulo: "Kaguya-sama wa Kokurasetai",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 42310,
+    nome_do_titulo: "Cyberpunk: Edgerunners",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+  {
+    mal_id: 22319,
+    nome_do_titulo: "Tokyo Ghoul",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 34572,
+    nome_do_titulo: "Black Clover",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 30,
+    nome_do_titulo: "Neon Genesis Evangelion",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 1575,
+    nome_do_titulo: "Code Geass: Hangyaku no Lelouch",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 41467,
+    nome_do_titulo: "Bleach: Sennen Kessen-hen",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 38524,
+    nome_do_titulo: "Shingeki no Kyojin: The Final Season",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 11757,
+    nome_do_titulo: "Sword Art Online",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 245,
+    nome_do_titulo: "Great Teacher Onizuka (GTO)",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 57334,
+    nome_do_titulo: "Dandadan",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 35849,
+    nome_do_titulo: "Darling in the FranXX",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+  {
+    mal_id: 813,
+    nome_do_titulo: "Dragon Ball Z",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 392,
+    nome_do_titulo: "Yu Yu Hakusho",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 1254,
+    nome_do_titulo: "Saint Seiya (Os Cavaleiros do Zodíaco)",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 47,
+    nome_do_titulo: "Akira",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 1735,
+    nome_do_titulo: "Naruto: Shippuuden",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 14719,
+    nome_do_titulo: "JoJo no Kimyou na Bouken (JoJo's Bizarre Adventure)",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 40591,
+    nome_do_titulo: "Kaguya-sama wa Kokurasetai? Tensai-tachi no Renai Zunousen",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 39535,
+    nome_do_titulo: "Mushoku Tensei: Isekai Ittara Honki Dasu",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 48583,
+    nome_do_titulo: "Shingeki no Kyojin: The Final Season Part 2",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
+
+  {
+    mal_id: 43608,
+    nome_do_titulo: "Kaguya-sama: Ultra Romantic",
+    capa: "https://myanimelist.net",
+    embed_url: "https://youtube-nocookie.com",
+  },
 ];
