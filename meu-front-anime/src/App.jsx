@@ -9,14 +9,14 @@ import JanelaIA from './components/JanelaIA';
 import JanelaChat from './components/JanelaChat';
 import { socket } from './services/socket';
 import Menu from './components/Menu'
-
+import Search from './components/Search'
 import './App.css';
 
 
 
 
 export default function App() {
-  
+
   //  (useState) declarados 
   const [nomeUsuario, setNomeUsuario] = useState('Visitante');
   const [animeIdNoPlayer, setAnimeIdNoPlayer] = useState(null);
@@ -154,107 +154,114 @@ export default function App() {
     } finally {
       setIaCarregando(false);
     }
-  };  
+  };
 
-  
+
   return (
     <div className="site-container">
       <div className="conteudo-site">
         <div className="navbar-container">
-      <button
-        className={`btn-Menu ${isopenMenu ? "open" : ""}`}
-        onClick={() => setisopenMenu((prev) => !prev)}
-        aria-label="Menu"
-      >
-        <span className="menusp"></span>
-        <span className="menusp"></span>
-        <span className="menusp"></span>
-      </button>
-      <Menu/>
-   </div>
-   <div className={`opacity_menu ${isopenMenu ? "open" : ""}`}>
-      {isopenMenu && <Menu />}
-        <h1 className='title_main'>Bem-vindo à Cine-Anime🎬</h1>
-
-        <p>Navegue pelo catálogo. Se precisar de uma indicação inteligente ou quiser interagir na sala global, use os botões flutuantes no canto inferior ID do player.</p>
-        <p>Daniel-20px</p>
-        <div className="perfil-info">
-          <label>Seu apelido aqui: </label>
-          <input
-            type="text"
-            value={nomeUsuario}
-            onChange={(e) => lidarMudancaNomeLocal(e.target.value)}
-            onBlur={salvarNomeNoServidor}
-            onKeyDown={(e) => e.key === 'Enter' && salvarNomeNoServidor()}
-            placeholder="Digite seu apelido..."
-          />
+          <button
+            className={`btn-Menu ${isopenMenu ? "open" : ""}`}
+            onClick={() => setisopenMenu((prev) => !prev)}
+            aria-label="Menu"
+          >
+            <span className="menusp"></span>
+            <span className="menusp"></span>
+            <span className="menusp"></span>
+          </button>
+          <Menu />
         </div>
+        <div className={`opacity_menu ${isopenMenu ? "open" : ""}`}>
+          {isopenMenu && <Menu />}
+          <h1 className='title_main'>Bem-vindo à Cine-Anime🎬</h1>
 
-        {/* 🎬 PLAYER ISOLADO */}
-        <PlayerTrailer
-          urlVideo={animeIdNoPlayer}
-          onFechar={() => setAnimeIdNoPlayer(null)}
-        />
+         <Search
+  onSelecionarAnime={(anime) => {
+    setRecomendacoes([anime]);
+    assistirTrailerDinamico(anime); // 👈 Garante que o player abra ao clicar na busca
+  }}
+/>
 
-        <h2 className="titulo-secao">🔥 Assista Agora</h2>
-
-        {/* 🎴 GRID DE CARDS UTILIZANDO O COMPONENTE SEPARADO */}
-        <div className="grid-animes-catalogo">
-          {animesIniciais.map((anime) => (
-            <CardAnime
-              key={anime.mal_id}
-              anime={anime}
-              onAssistir={assistirTrailerDinamico}
-              onCompartilhar={compartilharAnimeNoChat}
+          <p>Navegue pelo catálogo. Se precisar de uma indicação inteligente ou quiser interagir na sala global, use os botões flutuantes no canto inferior ID do player.</p>
+          <p>Daniel-20px</p>
+          <div className="perfil-info">
+            <label>Seu apelido aqui: </label>
+            <input
+              type="text"
+              value={nomeUsuario}
+              onChange={(e) => lidarMudancaNomeLocal(e.target.value)}
+              onBlur={salvarNomeNoServidor}
+              onKeyDown={(e) => e.key === 'Enter' && salvarNomeNoServidor()}
+              placeholder="Digite seu apelido..."
             />
-          ))}
+          </div>
+
+          {/* 🎬 PLAYER ISOLADO */}
+          <PlayerTrailer
+            urlVideo={animeIdNoPlayer}
+            onFechar={() => setAnimeIdNoPlayer(null)}
+          />
+
+          <h2 className="titulo-secao">🔥 Assista Agora</h2>
+
+          {/* 🎴 GRID DE CARDS UTILIZANDO O COMPONENTE SEPARADO */}
+          <div className="grid-animes-catalogo">
+            {animesIniciais.map((anime) => (
+              <CardAnime
+                key={anime.mal_id}
+                anime={anime}
+                onAssistir={assistirTrailerDinamico}
+                onCompartilhar={compartilharAnimeNoChat}
+              />
+            ))}
+          </div>
+
+          {/* 🤖 JANELA DA IA ISOLADA */}
+          <JanelaIA
+            iaAberta={iaAberta}
+            onFechar={() => setIaAberta(false)}
+            onBuscarIA={lidarBuscaIA}
+            perguntaIA={perguntaIA}
+            setPerguntaIA={setPerguntaIA}
+            iaCarregando={iaCarregando}
+            recomendacoes={recomendacoes}
+            onAssistir={setAnimeIdNoPlayer}
+            onCompartilhar={compartilharAnimeNoChat}
+          />
+
+          {/* 💬 JANELA DO CHAT ISOLADA */}
+          <JanelaChat
+            chatAberto={chatAberto}
+            onFechar={() => setChatAberto(false)}
+            historicoChat={historicoChat}
+            nomeUsuario={nomeUsuario}
+            onAssistir={setAnimeIdNoPlayer}
+            fimDoChatRef={fimDoChatRef}
+            onEnviarChat={lidarEnviarChat}
+            mensagemChat={mensagemChat}
+            setMensagemChat={setMensagemChat}
+          />
+
+          {/* 🚀 BOTÕES FLUTUANTES CONTROLANDO AS JANELAS */}
+          <div className="botoes-flutuantes-fixos">
+            <button
+              onClick={() => { setIaAberta(!iaAberta); setChatAberto(false); }}
+              className={`btn-flutuante btn-call-ia ${iaAberta ? 'ativo' : ''}`}
+            >
+              🤖 IA
+            </button>
+
+            <button
+              onClick={() => { setChatAberto(!chatAberto); setIaAberta(false); }}
+              className={`btn-flutuante btn-call-chat ${chatAberto ? 'ativo' : ''}`}
+            >
+              💬 Chat
+            </button>
+          </div>
         </div>
-
-        {/* 🤖 JANELA DA IA ISOLADA */}
-        <JanelaIA
-          iaAberta={iaAberta}
-          onFechar={() => setIaAberta(false)}
-          onBuscarIA={lidarBuscaIA}
-          perguntaIA={perguntaIA}
-          setPerguntaIA={setPerguntaIA}
-          iaCarregando={iaCarregando}
-          recomendacoes={recomendacoes}
-          onAssistir={setAnimeIdNoPlayer}
-          onCompartilhar={compartilharAnimeNoChat}
-        />
-
-        {/* 💬 JANELA DO CHAT ISOLADA */}
-        <JanelaChat
-          chatAberto={chatAberto}
-          onFechar={() => setChatAberto(false)}
-          historicoChat={historicoChat}
-          nomeUsuario={nomeUsuario}
-          onAssistir={setAnimeIdNoPlayer}
-          fimDoChatRef={fimDoChatRef}
-          onEnviarChat={lidarEnviarChat}
-          mensagemChat={mensagemChat}
-          setMensagemChat={setMensagemChat}
-        />
-
-        {/* 🚀 BOTÕES FLUTUANTES CONTROLANDO AS JANELAS */}
-        <div className="botoes-flutuantes-fixos">
-          <button
-            onClick={() => { setIaAberta(!iaAberta); setChatAberto(false); }}
-            className={`btn-flutuante btn-call-ia ${iaAberta ? 'ativo' : ''}`}
-          >
-            🤖 IA
-          </button>
-
-          <button
-            onClick={() => { setChatAberto(!chatAberto); setIaAberta(false); }}
-            className={`btn-flutuante btn-call-chat ${chatAberto ? 'ativo' : ''}`}
-          >
-            💬 Chat
-          </button>
-        </div>
-       </div>
       </div>
     </div>
-  
+
   );
-  }
+}

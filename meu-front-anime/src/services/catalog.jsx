@@ -1,6 +1,6 @@
 // Cada item possui ID da Jikan/MAL, nome, capa e trailer.
 
-   export  const animesIniciais = [
+   export const animesIniciais = [
   {
     mal_id: 21,
     nome_do_titulo: "One Piece",
