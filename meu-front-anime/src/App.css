@@ -36,8 +36,8 @@ body {
 
 }
 .opacity_menu.open {
-   opacity: 0.3;
-   transition: ease-in 0.4s;
+   opacity: 0.1;
+   transition: ease-in 0.5s;
 }
 
 .conteudo-site {
@@ -798,11 +798,11 @@ h1 {
    ========================================= */
 .btn-Menu {
   position: fixed;
-  top: 15px;
+  top: 10px;
   right: 10px;
   z-index: 1001;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0);
   background: rgba(255, 255, 255, 0);
@@ -814,7 +814,7 @@ h1 {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: background 0.3s ease;
 }
 
@@ -825,7 +825,7 @@ h1 {
 /* Barrinhas do botão */
 .menusp {
   display: block;
-  width: 30px;
+  width: 37px;
   height: 3px;
   background-color: #ffffff;
   border-radius: 2px;

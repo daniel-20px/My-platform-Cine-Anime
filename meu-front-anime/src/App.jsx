@@ -10,9 +10,10 @@ import JanelaChat from './components/JanelaChat';
 import { socket } from './services/socket';
 import Menu from './components/Menu'
 import Search from './components/Search'
+import SessaoFilmes from './components/SessaoFilmes';
 import './App.css';
 
-
+//==============================================================================
 
 
 export default function App() {
@@ -28,17 +29,17 @@ export default function App() {
 
   const [chatAberto, setChatAberto] = useState(false);
   const [mensagemChat, setMensagemChat] = useState('');
-  const [historicoChat, setHistoricoChat] = useState([]); // 👈 Seu estado real é este!
+  const [historicoChat, setHistoricoChat] = useState([]); 
   const [isopenMenu, setisopenMenu] = useState(false);
-
+  const [aba, setAba] = useState('animes');
   const fimDoChatRef = useRef(null);
 
   useEffect(() => {
-    // 🔌 Força a conexão manual assim que o componente entra na tela
+    //  Força a conexão manual assim que o componente entra na tela
     console.log("🔌 Solicitando conexão com o servidor Socket.io...");
     socket.connect();
 
-    // 🎧 Escuta as mensagens do servidor e joga no seu estado real (historicoChat)
+    //  Escuta as mensagens do servidor e joga no seu estado real (historicoChat)
     socket.on('chat:sendmessage', (novaMensagem) => {
       console.log("📩 Nova mensagem recebida do servidor:", novaMensagem);
       setHistoricoChat((historicoAtual) => [...historicoAtual, novaMensagem]);
@@ -52,14 +53,14 @@ export default function App() {
     };
   }, []);
 
-  // 📜 Rola a tela automaticamente para o fim do chat quando chegar mensagem nova
+  //  Rola a tela automaticamente para o fim do chat quando chegar mensagem nova
   useEffect(() => {
     if (fimDoChatRef.current) {
       fimDoChatRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [historicoChat]); // 💡 Monitora o histórico real do chat
+  }, [historicoChat]); 
 
-  // 🛠️ Funções auxiliares locais do chat 
+  //  Funções auxiliares locais do chat 
   const lidarMudancaNomeLocal = (novoNome) => {
     setNomeUsuario(novoNome);
   };
@@ -69,15 +70,15 @@ export default function App() {
     if (!nomeUsuario.trim()) return;
     console.log("Nome salvo no servidor:", nomeUsuario);
 
-    // 🚀 Dispara o evento 'welcome' que o seu backend espera receber
+    // Dispara o evento 'welcome' que o seu backend espera receber
     socket.emit('welcome', { name: nomeUsuario });
   };
 
-  // 2. Compartilha um anime estruturado no chat
+  //  Compartilha um anime estruturado no chat
   const compartilharAnimeNoChat = (anime) => {
     if (!nomeUsuario.trim()) return alert("Defina um apelido primeiro!");
 
-    // 🚀 Dispara o evento correto com a estrutura que o backend repassa
+    //  Dispara o evento correto com a estrutura que o backend repassa
     socket.emit('chat:message', {
       name: nomeUsuario,
       message: `Olhem esse anime: *${anime.title || anime}*! 🎬`,
@@ -93,14 +94,14 @@ export default function App() {
 
     console.log("Enviando mensagem:", mensagemChat);
 
-    // 🚀 Dispara o evento 'chat:message' esperado pelo backend
+    // Dispara o evento 'chat:message' esperado pelo backend
     socket.emit('chat:message', {
       name: nomeUsuario,
       message: mensagemChat,
       animeSharing: null
     });
 
-    // ✅ Limpa o input de texto do chat após enviar
+    //  Limpa o input 
     setMensagemChat('');
   };
 
@@ -121,7 +122,7 @@ export default function App() {
         return;
       }
 
-      // 🔥 Chama o serviço isolado
+      // Chama o serviço isolado
       const youtubeId = await buscarTrailerJikan(mal_id);
 
       if (youtubeId) {
@@ -146,7 +147,7 @@ export default function App() {
     setAnimeIdNoPlayer(null);
 
     try {
-      // 🔥 Chama o serviço inteligente que isolamos
+      //  Chama o serviço inteligente 
       const resultadoFinal = await buscarRecomendacoesIA(perguntaIA);
       setRecomendacoes(resultadoFinal);
     } catch (err) {
@@ -176,12 +177,13 @@ export default function App() {
           {isopenMenu && <Menu />}
           <h1 className='title_main'>Bem-vindo à Cine-Anime🎬</h1>
 
-         <Search
-  onSelecionarAnime={(anime) => {
-    setRecomendacoes([anime]);
-    assistirTrailerDinamico(anime); // 👈 Garante que o player abra ao clicar na busca
-  }}
-/>
+          <Search
+            aba={aba}
+            onSelecionarAnime={(item) => {
+              setRecomendacoes([item]);
+              assistirTrailerDinamico(item);
+            }}
+          />
 
           <p>Navegue pelo catálogo. Se precisar de uma indicação inteligente ou quiser interagir na sala global, use os botões flutuantes no canto inferior ID do player.</p>
           <p>Daniel-20px</p>
@@ -203,19 +205,81 @@ export default function App() {
             onFechar={() => setAnimeIdNoPlayer(null)}
           />
 
+          {/*  EXIBE O CARD DO FILME OU ANIME SELECIONADO NA BUSCA */}
+          {recomendacoes.length > 0 && (
+            <div style={{ marginBottom: '24px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <h3>🎯 Resultado da Busca</h3>
+                <button className="btn_Search" onClick={() => setRecomendacoes([])}>
+                  Fechar
+                </button>
+              </div>
+              <div className="grid-animes-catalogo">
+                {recomendacoes.map((item) => (
+                  <CardAnime
+                    key={item.mal_id}
+                    anime={item}
+                    onAssistir={assistirTrailerDinamico}
+                    onCompartilhar={compartilharAnimeNoChat}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
           <h2 className="titulo-secao">🔥 Assista Agora</h2>
 
-          {/* 🎴 GRID DE CARDS UTILIZANDO O COMPONENTE SEPARADO */}
-          <div className="grid-animes-catalogo">
-            {animesIniciais.map((anime) => (
-              <CardAnime
-                key={anime.mal_id}
-                anime={anime}
-                onAssistir={assistirTrailerDinamico}
-                onCompartilhar={compartilharAnimeNoChat}
-              />
-            ))}
+          <div className="abas-navegacao" style={{ display: 'flex', gap: '12px', margin: '16px 0' }}>
+            <button
+              onClick={() => setAba('animes')}
+              style={{
+                padding: '10px 20px',
+                borderRadius: '8px',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                backgroundColor: aba === 'animes' ? '#e50914' : '#2a2a2a',
+                color: '#fff',
+              }}
+            >
+              📺 Animes
+            </button>
+            <button
+              onClick={() => setAba('filmes')}
+              style={{
+                padding: '10px 20px',
+                borderRadius: '8px',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                backgroundColor: aba === 'filmes' ? '#e50914' : '#2a2a2a',
+                color: '#fff',
+              }}
+            >
+              🎬 Filmes
+            </button>
           </div>
+
+          {aba === 'animes' ? (
+            <div className="grid-animes-catalogo">
+              {animesIniciais.map((anime) => (
+                <CardAnime
+                  key={anime.mal_id}
+                  anime={anime}
+                  onAssistir={assistirTrailerDinamico}
+                  onCompartilhar={compartilharAnimeNoChat}
+                />
+              ))}
+            </div>
+          ) : (
+            <SessaoFilmes
+              onAssistir={assistirTrailerDinamico}
+              onCompartilhar={compartilharAnimeNoChat}
+            />
+          )}
+
+
+
 
           {/* 🤖 JANELA DA IA ISOLADA */}
           <JanelaIA
